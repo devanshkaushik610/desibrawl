@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BRAWLFORGE // 2D Multiplayer Platform Fighter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Main Menu / Lobby View -->
+    <section id="menu-screen" class="menu-screen">
+      <div class="menu-panel">
+        <header class="brand-header">
+          <div class="brand-badge">2D PLATFORM FIGHTER</div>
+          <h1>BRAWLFORGE</h1>
+          <p class="brand-sub">Knock rivals off the floating arena. Grab weapon drops, chain light combos, and unleash heavy signatures.</p>
+        </header>
+
+        <nav class="mode-tabs" role="tablist">
+          <button class="mode-tab active" data-mode="online" type="button">Online Multiplayer</button>
+          <button class="mode-tab" data-mode="local2p" type="button">Local 2-Player</button>
+          <button class="mode-tab" data-mode="bot" type="button">Solo vs Bot</button>
+        </nav>
+
+        <!-- Online Panel -->
+        <div id="tab-online" class="tab-body active">
+          <div id="online-entry" class="online-entry">
+            <div class="form-row">
+              <label>
+                <span>FIGHTER NAME</span>
+                <input id="online-name" type="text" maxlength="14" value="Striker" placeholder="Your name" />
+              </label>
+              <label>
+                <span>LEGEND</span>
+                <select id="online-legend"></select>
+              </label>
+            </div>
+
+            <div class="online-actions">
+              <div class="action-box">
+                <h3>HOST NEW ROOM</h3>
+                <p>Create a 4-player arena and invite friends with a room code.</p>
+                <button id="create-room-btn" class="primary-btn" type="button">CREATE ROOM</button>
+              </div>
+              <div class="action-box">
+                <h3>JOIN ROOM</h3>
+                <p>Enter a 4-letter code from a friend's lobby.</p>
+                <div class="join-row">
+                  <input id="join-code-input" type="text" maxlength="4" placeholder="CODE" />
+                  <button id="join-room-btn" class="secondary-btn" type="button">JOIN</button>
+                </div>
+              </div>
+            </div>
+            <p id="online-error" class="error-msg hidden"></p>
+          </div>
+
+          <!-- Active Online Lobby -->
+          <div id="online-lobby" class="online-lobby hidden">
+            <div class="lobby-top">
+              <div>
+                <span class="mini-label">ROOM CODE</span>
+                <div class="room-code-pill">
+                  <strong id="lobby-room-code">----</strong>
+                  <button id="copy-code-btn" type="button" title="Copy Room Code">COPY</button>
+                </div>
+              </div>
+              <div class="lobby-controls">
+                <label>
+                  <span>YOUR LEGEND</span>
+                  <select id="lobby-my-legend"></select>
+                </label>
+                <label>
+                  <span>STAGE</span>
+                  <select id="lobby-stage"></select>
+                </label>
+                <label>
+                  <span>STOCKS</span>
+                  <select id="lobby-stocks">
+                    <option value="2">2 Stocks</option>
+                    <option value="3" selected>3 Stocks</option>
+                    <option value="4">4 Stocks</option>
+                    <option value="5">5 Stocks</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div id="lobby-roster" class="lobby-roster"></div>
+
+            <div class="lobby-footer">
+              <div id="host-bot-controls" class="bot-controls hidden">
+                <button id="add-bot-btn" class="secondary-btn" type="button">+ ADD BOT</button>
+                <button id="remove-bot-btn" class="secondary-btn" type="button">- REMOVE BOT</button>
+              </div>
+              <div class="lobby-cta">
+                <button id="leave-room-btn" class="ghost-btn" type="button">LEAVE</button>
+                <button id="start-online-btn" class="primary-btn hidden" type="button">START BRAWL</button>
+                <span id="waiting-host-msg" class="waiting-msg hidden">Waiting for host to start...</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Local 2P Panel -->
+        <div id="tab-local2p" class="tab-body">
+          <div class="match-setup-grid">
+            <div class="setup-card">
+              <h3>PLAYER 1</h3>
+              <label>
+                <span>NAME</span>
+                <input id="p1-name" type="text" maxlength="12" value="Player 1" />
+              </label>
+              <label>
+                <span>LEGEND</span>
+                <select id="p1-legend"></select>
+              </label>
+              <p class="key-hint"><kbd>WASD</kbd> Move/Jump • <kbd>J</kbd> Light • <kbd>K</kbd> Heavy • <kbd>L</kbd> Dodge • <kbd>U</kbd> Throw</p>
+            </div>
+            <div class="setup-card">
+              <h3>PLAYER 2</h3>
+              <label>
+                <span>NAME</span>
+                <input id="p2-name" type="text" maxlength="12" value="Player 2" />
+              </label>
+              <label>
+                <span>LEGEND</span>
+                <select id="p2-legend"></select>
+              </label>
+              <p class="key-hint"><kbd>Arrows</kbd> Move/Jump • <kbd>,</kbd> Light • <kbd>.</kbd> Heavy • <kbd>/</kbd> Dodge • <kbd>;</kbd> Throw</p>
+            </div>
+          </div>
+          <div class="shared-options">
+            <label>
+              <span>ARENA STAGE</span>
+              <select id="local-stage"></select>
+            </label>
+            <label>
+              <span>STOCKS</span>
+              <select id="local-stocks">
+                <option value="2">2 Stocks</option>
+                <option value="3" selected>3 Stocks</option>
+                <option value="4">4 Stocks</option>
+                <option value="5">5 Stocks</option>
+              </select>
+            </label>
+            <button id="start-local-btn" class="primary-btn" type="button">START LOCAL 2P</button>
+          </div>
+        </div>
+
+        <!-- Solo vs Bot Panel -->
+        <div id="tab-bot" class="tab-body">
+          <div class="shared-options">
+            <label>
+              <span>YOUR LEGEND</span>
+              <select id="bot-player-legend"></select>
+            </label>
+            <label>
+              <span>BOT OPPONENTS</span>
+              <select id="bot-count">
+                <option value="1" selected>1v1 (1 Bot)</option>
+                <option value="2">3-Way (2 Bots)</option>
+                <option value="3">4-Way Chaos (3 Bots)</option>
+              </select>
+            </label>
+            <label>
+              <span>ARENA STAGE</span>
+              <select id="bot-stage"></select>
+            </label>
+            <label>
+              <span>STOCKS</span>
+              <select id="bot-stocks">
+                <option value="3" selected>3 Stocks</option>
+                <option value="4">4 Stocks</option>
+                <option value="5">5 Stocks</option>
+              </select>
+            </label>
+          </div>
+          <button id="start-bot-btn" class="primary-btn" type="button">FIGHT BOTS</button>
+        </div>
+
+        <footer class="legend-preview" id="legend-preview"></footer>
+      </div>
+    </section>
+
+    <!-- Arena Game Screen -->
+    <section id="arena-screen" class="arena-screen hidden">
+      <header class="arena-hud">
+        <div id="fighter-hud-cards" class="fighter-hud-cards"></div>
+        <div class="arena-meta">
+          <span id="hud-stage-badge" class="stage-pill">Skyhaven</span>
+          <button id="mute-btn" class="icon-btn" type="button" title="Toggle Sound (M)">🔊</button>
+          <button id="exit-match-btn" class="icon-btn" type="button" title="Exit to Menu">✕</button>
+        </div>
+      </header>
+
+      <main class="canvas-stage">
+        <canvas id="arena-canvas"></canvas>
+
+        <!-- Match Result Overlay -->
+        <div id="results-overlay" class="results-overlay hidden">
+          <div class="results-card">
+            <p class="brand-badge">MATCH COMPLETE</p>
+            <h2 id="winner-headline">VALKYR WINS!</h2>
+            <div id="results-table" class="results-table"></div>
+            <div class="results-actions">
+              <button id="rematch-btn" class="primary-btn" type="button">REMATCH</button>
+              <button id="back-menu-btn" class="secondary-btn" type="button">MENU</button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="controls-strip" id="controls-strip">
+        <span><strong>Move:</strong> <kbd>A</kbd><kbd>D</kbd></span>
+        <span><strong>Jump (3x):</strong> <kbd>W</kbd> / <kbd>Space</kbd></span>
+        <span><strong>Drop/Fastfall:</strong> <kbd>S</kbd></span>
+        <span><strong>Light:</strong> <kbd>J</kbd></span>
+        <span><strong>Heavy / Recovery:</strong> <kbd>K</kbd></span>
+        <span><strong>Dodge:</strong> <kbd>L</kbd></span>
+        <span><strong>Pickup / Throw:</strong> <kbd>U</kbd> / <kbd>E</kbd></span>
+      </footer>
+    </section>
+  </div>
+
+  <script src="engine.js"></script>
+  <script src="audio.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
